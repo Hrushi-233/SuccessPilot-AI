@@ -1,0 +1,3 @@
+Support escalation
+
+For several unresolved tickets, assign one support escalation owner. Gather ticket references and customer impact, agree on a follow-up date and communicate progress. Avoid promising a resolution date before engineering confirms it.

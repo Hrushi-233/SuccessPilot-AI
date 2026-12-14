@@ -1,0 +1,10 @@
+.git
+.venv
+.python
+.uv-cache
+.runtime
+.env
+frontend/node_modules
+frontend/dist
+**/__pycache__
+frontend/test-results

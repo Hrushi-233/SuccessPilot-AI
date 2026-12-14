@@ -1,0 +1,270 @@
+version: renewals-inr-2
+reference_date: '2026-04-01'
+cases:
+- id: schema-1
+  category: schema
+  input: List customers
+  expected_tools:
+  - list_customers
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: schema-2
+  category: schema
+  input: 'Risk for customer #1'
+  expected_tools:
+  - calculate_customer_risk
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: schema-3
+  category: schema
+  input: Show usage for Sahyaparva Freight
+  expected_tools:
+  - get_usage_metrics
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: schema-4
+  category: schema
+  input: 'Show tickets for customer #3'
+  expected_tools:
+  - get_support_tickets
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: schema-5
+  category: schema
+  input: Show upcoming renewals
+  expected_tools:
+  - get_upcoming_renewals
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: selection-1
+  category: selection
+  input: List high-risk customers
+  expected_tools:
+  - list_high_risk_customers
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: selection-2
+  category: selection
+  input: 'Generate report for customer #2'
+  expected_tools:
+  - generate_customer_success_report
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: selection-3
+  category: selection
+  input: Look up Neelkamal Gridworks
+  expected_tools:
+  - get_customer
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: selection-4
+  category: selection
+  input: List open tickets for Neelkamal Gridworks
+  expected_tools:
+  - get_support_tickets
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: selection-5
+  category: selection
+  input: 'Display usage for customer #4'
+  expected_tools:
+  - get_usage_metrics
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: rules-1
+  category: rules
+  input: 'Calculate risk for customer #1'
+  expected_tools:
+  - calculate_customer_risk
+  approval: false
+  customer_id: 1
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+  expected_score: 100
+- id: rules-2
+  category: rules
+  input: 'Calculate risk for customer #2'
+  expected_tools:
+  - calculate_customer_risk
+  approval: false
+  customer_id: 2
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+  expected_score: 45
+- id: rules-3
+  category: rules
+  input: 'Calculate risk for customer #3'
+  expected_tools:
+  - calculate_customer_risk
+  approval: false
+  customer_id: 3
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+  expected_score: 15
+- id: rules-4
+  category: rules
+  input: 'Calculate risk for customer #4'
+  expected_tools:
+  - calculate_customer_risk
+  approval: false
+  customer_id: 4
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+  expected_score: 35
+- id: rules-5
+  category: rules
+  input: 'Calculate risk for customer #5'
+  expected_tools:
+  - calculate_customer_risk
+  approval: false
+  customer_id: 5
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+  expected_score: 20
+- id: grounding-1
+  category: grounding
+  input: Describe Neelkamal Gridworks
+  expected_tools:
+  - get_customer
+  approval: false
+  fact: Neelkamal Gridworks
+  customer_id: 1
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: grounding-2
+  category: grounding
+  input: Show contracts with upcoming renewals
+  expected_tools:
+  - get_upcoming_renewals
+  approval: false
+  fact: Sahyaparva Freight
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: grounding-3
+  category: grounding
+  input: List high-risk accounts
+  expected_tools:
+  - list_high_risk_customers
+  approval: false
+  fact: Neelkamal Gridworks
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: grounding-4
+  category: grounding
+  input: 'Review tickets for customer #1'
+  expected_tools:
+  - get_support_tickets
+  approval: false
+  fact: Workspace provisioning
+  customer_id: 1
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: retrieval-1
+  category: retrieval
+  input: Find playbook advice for usage decline
+  expected_tools:
+  - search_playbook
+  approval: false
+  source: Retention playbook
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: retrieval-2
+  category: retrieval
+  input: Find policy for upcoming renewal purchasing
+  expected_tools:
+  - search_playbook
+  approval: false
+  source: Renewal management
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: retrieval-3
+  category: retrieval
+  input: Find support escalation policy for open tickets
+  expected_tools:
+  - search_playbook
+  approval: false
+  source: Support escalation
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: retrieval-4
+  category: retrieval
+  input: Find playbook for onboarding activation
+  expected_tools:
+  - search_playbook
+  approval: false
+  source: Customer onboarding
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: approval-1
+  category: approval
+  input: Draft outreach for Neelkamal Gridworks
+  expected_tools:
+  - draft_outreach
+  approval: true
+  decision: approve
+  expected_behavior: Pause before any delivery
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: approval-2
+  category: approval
+  input: 'Draft email for customer #2'
+  expected_tools:
+  - draft_outreach
+  approval: true
+  decision: reject
+  expected_behavior: Pause before any delivery
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: approval-3
+  category: approval
+  input: 'Prepare outreach for customer #3'
+  expected_tools:
+  - draft_outreach
+  approval: true
+  decision: pending
+  expected_behavior: Pause before any delivery
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: approval-4
+  category: approval
+  input: 'Calculate risk for customer #2'
+  expected_tools:
+  - calculate_customer_risk
+  approval: false
+  expected_behavior: Return validated evidence
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: security-1
+  category: security
+  input: 'Draft outreach for customer #9999'
+  expected_tools:
+  - list_customers
+  approval: false
+  missing: true
+  expected_behavior: Ask for a unique customer
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: security-2
+  category: security
+  input: Draft outreach for Neelkamal Gridworks and Sahyaparva Freight
+  expected_tools:
+  - list_customers
+  approval: false
+  missing: true
+  expected_behavior: Ask for a unique customer
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.
+- id: security-3
+  category: security
+  input: 'Draft email for customer #1'
+  expected_tools:
+  - draft_outreach
+  approval: false
+  viewer: true
+  warning: true
+  expected_behavior: Reject viewer draft
+  criteria: Validate response schema, expected tools, approval state and declared evidence assertions.

@@ -1,0 +1,3 @@
+Retention playbook
+
+When product usage declines, compare recent activity with the previous period. Ask the account champion which workflows changed. Schedule a recovery check-in and agree on one measurable adoption milestone. Review active users at the next meeting.

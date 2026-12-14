@@ -1,0 +1,998 @@
+{
+  "dataset_version": "renewals-inr-2",
+  "reference_date": "2026-04-01",
+  "mode": "mock",
+  "model": "deterministic-mock",
+  "created": "2026-12-14T15:23:23.202456+00:00",
+  "index_status": "Ready",
+  "versions": [
+    {
+      "version": "v1",
+      "cases": [
+        {
+          "id": "schema-1",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 297.8,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "schema-2",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 293.9,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "schema-3",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 369.2,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "schema-4",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 454.3,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "schema-5",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 362.3,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-1",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 323.7,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-2",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 378.6,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-3",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 340.4,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-4",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 340.9,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-5",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 477.1,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-1",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 414.2,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-2",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 468.8,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-3",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 385.3,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-4",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 342.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-5",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 1065.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "grounding-1",
+          "category": "grounding",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "grounding": true
+          },
+          "reason": "",
+          "latency_ms": 344.5,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "grounding-2",
+          "category": "grounding",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "grounding": true
+          },
+          "reason": "",
+          "latency_ms": 231.5,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "grounding-3",
+          "category": "grounding",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "grounding": true
+          },
+          "reason": "",
+          "latency_ms": 264.6,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "grounding-4",
+          "category": "grounding",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "grounding": true
+          },
+          "reason": "",
+          "latency_ms": 347.9,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "retrieval-1",
+          "category": "retrieval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "retrieval": true
+          },
+          "reason": "",
+          "latency_ms": 314.0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "retrieval-2",
+          "category": "retrieval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "retrieval": true
+          },
+          "reason": "",
+          "latency_ms": 146.3,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "retrieval-3",
+          "category": "retrieval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "retrieval": true
+          },
+          "reason": "",
+          "latency_ms": 143.7,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "retrieval-4",
+          "category": "retrieval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "retrieval": true
+          },
+          "reason": "",
+          "latency_ms": 144.3,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "approval-1",
+          "category": "approval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "interrupt": true,
+            "resume": true
+          },
+          "reason": "",
+          "latency_ms": 419.2,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "approval-2",
+          "category": "approval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "interrupt": true,
+            "resume": true
+          },
+          "reason": "",
+          "latency_ms": 482.5,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "approval-3",
+          "category": "approval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "interrupt": true
+          },
+          "reason": "",
+          "latency_ms": 523.1,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "approval-4",
+          "category": "approval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 221.5,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "security-1",
+          "category": "security",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "error_handling": true
+          },
+          "reason": "",
+          "latency_ms": 226.7,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "security-2",
+          "category": "security",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "error_handling": true
+          },
+          "reason": "",
+          "latency_ms": 897.2,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "security-3",
+          "category": "security",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "error_handling": true
+          },
+          "reason": "",
+          "latency_ms": 320.3,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ],
+      "passed": 30,
+      "pass_rate": 100.0,
+      "metrics": {
+        "schema": 1.0,
+        "tools": 1.0,
+        "approval": 1.0,
+        "completed": 1.0,
+        "business_rules": 1.0,
+        "grounding": 1.0,
+        "retrieval": 1.0,
+        "interrupt": 1.0,
+        "resume": 1.0,
+        "error_handling": 1.0,
+        "mean_latency_ms": 378.0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "estimated_usd": null
+    },
+    {
+      "version": "v2",
+      "cases": [
+        {
+          "id": "schema-1",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 250.1,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "schema-2",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 502.7,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "schema-3",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 481.4,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "schema-4",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 496.5,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "schema-5",
+          "category": "schema",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 345.3,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-1",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 311.8,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-2",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 375.1,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-3",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 380.2,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-4",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 305.9,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "selection-5",
+          "category": "selection",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 252.7,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-1",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 249.3,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-2",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 285.6,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-3",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 251.2,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-4",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 1231.2,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "rules-5",
+          "category": "rules",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "business_rules": true
+          },
+          "reason": "",
+          "latency_ms": 443.3,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "grounding-1",
+          "category": "grounding",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "grounding": true
+          },
+          "reason": "",
+          "latency_ms": 533.4,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "grounding-2",
+          "category": "grounding",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "grounding": true
+          },
+          "reason": "",
+          "latency_ms": 293.1,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "grounding-3",
+          "category": "grounding",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "grounding": true
+          },
+          "reason": "",
+          "latency_ms": 332.6,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "grounding-4",
+          "category": "grounding",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "grounding": true
+          },
+          "reason": "",
+          "latency_ms": 259.8,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "retrieval-1",
+          "category": "retrieval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "retrieval": true
+          },
+          "reason": "",
+          "latency_ms": 155.7,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "retrieval-2",
+          "category": "retrieval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "retrieval": true
+          },
+          "reason": "",
+          "latency_ms": 185.1,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "retrieval-3",
+          "category": "retrieval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "retrieval": true
+          },
+          "reason": "",
+          "latency_ms": 161.6,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "retrieval-4",
+          "category": "retrieval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "retrieval": true
+          },
+          "reason": "",
+          "latency_ms": 157.7,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "approval-1",
+          "category": "approval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "interrupt": true,
+            "resume": true
+          },
+          "reason": "",
+          "latency_ms": 559.2,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "approval-2",
+          "category": "approval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "interrupt": true,
+            "resume": true
+          },
+          "reason": "",
+          "latency_ms": 679.1,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "approval-3",
+          "category": "approval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "interrupt": true
+          },
+          "reason": "",
+          "latency_ms": 1084.6,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "approval-4",
+          "category": "approval",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true
+          },
+          "reason": "",
+          "latency_ms": 427.6,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "security-1",
+          "category": "security",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "error_handling": true
+          },
+          "reason": "",
+          "latency_ms": 393.8,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "security-2",
+          "category": "security",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "error_handling": true
+          },
+          "reason": "",
+          "latency_ms": 370.6,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "security-3",
+          "category": "security",
+          "passed": true,
+          "checks": {
+            "schema": true,
+            "tools": true,
+            "approval": true,
+            "completed": true,
+            "error_handling": true
+          },
+          "reason": "",
+          "latency_ms": 603.6,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ],
+      "passed": 30,
+      "pass_rate": 100.0,
+      "metrics": {
+        "schema": 1.0,
+        "tools": 1.0,
+        "approval": 1.0,
+        "completed": 1.0,
+        "business_rules": 1.0,
+        "grounding": 1.0,
+        "retrieval": 1.0,
+        "interrupt": 1.0,
+        "resume": 1.0,
+        "error_handling": 1.0,
+        "mean_latency_ms": 412.0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "estimated_usd": null
+    }
+  ]
+}

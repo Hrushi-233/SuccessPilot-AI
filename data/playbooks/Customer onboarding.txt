@@ -1,0 +1,3 @@
+Customer onboarding
+
+During onboarding, agree on a first-value milestone, invite workspace administrators and deliver role-specific training. Review activation and active users after the initial rollout.

@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pilot
+      POSTGRES_DB: successpilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a unique URL-safe PostgreSQL password}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pilot -d successpilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://pilot:${POSTGRES_PASSWORD}@postgres:5432/successpilot
+      DATA_DIR: /var/lib/successpilot
+    volumes: [workspace:/var/lib/successpilot]
+    depends_on:
+      postgres: {condition: service_healthy}
+    ports: ["127.0.0.1:8000:8000"]
+  frontend:
+    build: frontend
+    ports: ["127.0.0.1:5173:80"]
+    depends_on: [backend]
+volumes:
+  pgdata:
+  workspace:
