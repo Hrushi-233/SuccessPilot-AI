@@ -1,0 +1,7 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "backend/Dockerfile.free"
+
+[deploy]
+healthcheckPath = "/api/health"
+healthcheckTimeout = 300
