@@ -9,6 +9,7 @@ export async function request(path: string, method = "GET", data?: unknown) {
   const response = await fetch("/api/" + path, {
     method,
     headers: {
+      "X-Workspace": "1",
       ...(token ? { Authorization: "Bearer " + token } : {}),
       ...(!form && data ? { "Content-Type": "application/json" } : {}),
     },

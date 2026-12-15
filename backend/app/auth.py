@@ -36,10 +36,12 @@ def session():
 def authenticated(
     auth: HTTPAuthorizationCredentials = Depends(bearer), db=Depends(session)
 ):
+    return authenticated_user(auth.credentials if auth else "", db)
+
+
+def authenticated_user(value, db):
     try:
-        claims = jwt.decode(
-            auth.credentials if auth else "", secret(), algorithms=["HS256"]
-        )
+        claims = jwt.decode(value, secret(), algorithms=["HS256"])
         user = db.get(User, int(claims["sub"]))
         if user and user.session_version == claims["ver"]:
             return user

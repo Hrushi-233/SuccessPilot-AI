@@ -2,10 +2,10 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from .config import now, today
-from .db import Customer, Interaction, Subscription, Ticket, Usage
+from .db import Customer, Subscription
 from .risk import assess
 
 
@@ -43,18 +43,16 @@ def get_customer(db, customer_id):
     return customer
 
 
-def rows(db, model, cid):
-    return db.scalars(
-        select(model).where(model.customer_id == cid).order_by(model.id)
-    ).all()
-
-
 def details(db, cid, private=False):
-    c = get_customer(db, cid)
-    sub = db.scalar(select(Subscription).where(Subscription.customer_id == cid))
-    usage = sorted(rows(db, Usage, cid), key=lambda u: u.day)
-    history = rows(db, Interaction, cid)
-    tickets = rows(db, Ticket, cid)
+    return account_details(get_customer(db, cid), private)
+
+
+def account_details(c: Customer, private: bool = False) -> dict:
+    cid = c.id
+    sub = c.subscription
+    usage = sorted(c.readings, key=lambda u: u.day)
+    history = c.contacts
+    tickets = c.issues
     as_of = today()
     observed = [u for u in usage if u.day <= as_of]
     risk = assess(
@@ -93,10 +91,19 @@ def details(db, cid, private=False):
 
 
 def portfolio(db, synthetic=False):
-    ids = select(Customer.id).order_by(Customer.id)
+    query = (
+        select(Customer)
+        .order_by(Customer.id)
+        .options(
+            selectinload(Customer.subscription),
+            selectinload(Customer.readings),
+            selectinload(Customer.contacts),
+            selectinload(Customer.issues),
+        )
+    )
     if synthetic:
-        ids = ids.where(Customer.synthetic.is_(True))
-    return [details(db, cid) for cid in db.scalars(ids)]
+        query = query.where(Customer.synthetic.is_(True))
+    return [account_details(c) for c in db.scalars(query)]
 
 
 def summary(c):

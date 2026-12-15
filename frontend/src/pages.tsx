@@ -344,7 +344,7 @@ function Evidence({ w }: { w: any }) {
         </blockquote>
       ))}
       {r.proposed_actions.length > 0 && (
-        <Link to="/approvals" className="btn btn-outline">
+        <Link to={"/approvals?thread=" + encodeURIComponent(w.thread)} className="btn btn-outline">
           Review pending draft <ArrowRight size={15} />
         </Link>
       )}
@@ -455,8 +455,10 @@ export function Copilot() {
   );
 }
 function DraftCard({ d }: { d: any }) {
-  const [edit, setEdit] = useState(false),
+  const [editingVersion, setEditingVersion] = useState<number | null>(null),
     { act, busy, notice } = useAction();
+  const edit = editingVersion !== null;
+  const stale = edit && (editingVersion !== d.version || !["Approved", "Pending Approval"].includes(d.state));
   const path = "approvals/" + d.id;
   async function action(s: string) {
     await act(
@@ -477,18 +479,19 @@ function DraftCard({ d }: { d: any }) {
         <form
           onSubmit={async (e) => {
             e.preventDefault();
+            if (stale || busy) return;
             if (
               await act(
                 path,
                 {
                   ...Object.fromEntries(new FormData(e.currentTarget)),
-                  version: d.version,
+                  version: editingVersion,
                 },
                 "PUT",
                 "Revision saved",
               )
             )
-              setEdit(false);
+              setEditingVersion(null);
           }}
         >
           <label>
@@ -499,7 +502,8 @@ function DraftCard({ d }: { d: any }) {
             Body
             <textarea defaultValue={d.body} name="body" required />
           </label>
-          <Button disabled={busy}>Save revision</Button>
+          {stale && <Notice text="This draft changed while you were editing. Copy your changes, cancel the edit and review the latest version." />}
+            <Button disabled={busy || stale}>Save revision</Button>
         </form>
       ) : (
         <>
@@ -508,8 +512,8 @@ function DraftCard({ d }: { d: any }) {
         </>
       )}
       <div className="toolbar">
-        {["Approved", "Pending Approval"].includes(d.state) && (
-          <Button variant="outline" onClick={() => setEdit(!edit)}>
+        {(edit || ["Approved", "Pending Approval"].includes(d.state)) && (
+          <Button variant="outline" disabled={busy} onClick={() => setEditingVersion(edit ? null : d.version)}>
             {edit ? "Cancel edit" : "Edit draft"}
           </Button>
         )}
@@ -556,10 +560,12 @@ function DraftCard({ d }: { d: any }) {
   );
 }
 export function Review({ outreach = false }: { outreach?: boolean }) {
+  const [params, setParams] = useSearchParams();
+  const thread = params.get("thread");
   const q = useData("approvals"),
     [filter, setFilter] = useState("All drafts");
   const rows = (q.data || []).filter(
-    (d: any) => filter === "All drafts" || d.state === filter,
+    (d: any) => (!thread || d.thread === thread) && (filter === "All drafts" || d.state === filter),
   );
   return (
     <>
@@ -569,6 +575,7 @@ export function Review({ outreach = false }: { outreach?: boolean }) {
         description="Review the exact email version and its approval history before execution."
       />
       <div className="toolbar">
+        {thread && <Button variant="outline" onClick={() => {setParams({}); setFilter("All drafts");}}>Show all drafts</Button>}
         <select
           aria-label="Draft status"
           value={filter}
@@ -856,6 +863,25 @@ export function ActivityLog() {
     </>
   );
 }
+function InviteViewer() {
+  const { act, notice, busy } = useAction();
+  const [code, setCode] = useState("");
+  return <Panel title="Invite a viewer">
+    <p>Viewers can see this workspace’s customer portfolio. Share the account name and code privately. The code expires in 24 hours.</p>
+    <form onSubmit={async e => {
+      e.preventDefault();
+      setCode("");
+      const result = await act("invites", Object.fromEntries(new FormData(e.currentTarget)));
+      if (result) setCode(result.code);
+    }}>
+      <label>New account name<input name="name" required maxLength={120} disabled={busy} onChange={() => setCode("")} /></label>
+      <Button disabled={busy}>Generate invitation</Button>
+      {notice && <p role="alert">{notice}</p>}
+      {code && <label>Invitation code<input readOnly value={code} onFocus={e => e.target.select()} /></label>}
+    </form>
+  </Panel>;
+}
+
 export function Preferences() {
   const me = useData("me"),
     { act, notice, busy } = useAction();
@@ -865,6 +891,7 @@ export function Preferences() {
   return (
     <>
       <Title kicker="WORKSPACE CONTROLS" title="Settings & feedback" />
+        {me.data?.role === "manager" && <InviteViewer />}
       <Panel title="Environment">
         <dl>
           {Object.entries({

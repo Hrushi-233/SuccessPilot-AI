@@ -70,7 +70,9 @@ React Router manages navigation. TanStack Query fetches server state and invalid
 
 Customer IDs connect contracts, usage, tickets, interactions and saved risk assessments. Workflow thread IDs connect owners, checkpoints, traces and drafts. Approvals are unique per draft/version. Roles are checked at API boundaries and again before delivery. Separate tables persist audit events, evaluation results and user feedback.
 
-The SPA holds its short-lived bearer token in memory. Refreshing the page requires signing in again. Logout invalidates previously issued tokens for the account. The HTTP API emits correlation IDs and logs method and status. Tool events store timing and status. Checkpoints and drafts contain business data and require restricted database access and backups.
+The browser restores the original 30-minute session after reload through an HttpOnly, SameSite=Strict cookie scoped to the session endpoint. Use HTTPS outside localhost. Logout invalidates previously issued session tokens for the account. The HTTP API emits correlation IDs and logs method and status. Tool events store timing and status. Checkpoints and drafts contain business data and require restricted database access and backups.
+
+Managers can open **Settings & feedback → Invite a viewer**, choose an unused account name and generate an invitation. Share the name and code privately with the intended teammate. They select **Join with an invitation** on the sign-in screen and choose a password. Anyone holding the code can claim that name until it is taken or the code expires after 24 hours. Generating a second code does not revoke the first. All viewers share the same portfolio, so only invite trusted teammates.
 
 ## Verification
 

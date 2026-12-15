@@ -11,7 +11,13 @@ from sqlalchemy import (
     create_engine,
     event,
 )
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+from sqlalchemy.orm import (
+    DeclarativeBase,
+    Mapped,
+    mapped_column,
+    relationship,
+    sessionmaker,
+)
 
 from .config import DB_URL, now
 
@@ -68,6 +74,12 @@ class User(Record):
 
 class Customer(Record):
     __tablename__ = "customers"
+    subscription: Mapped["Subscription"] = relationship(viewonly=True)
+    readings: Mapped[list["Usage"]] = relationship(viewonly=True, order_by="Usage.id")
+    contacts: Mapped[list["Interaction"]] = relationship(
+        viewonly=True, order_by="Interaction.id"
+    )
+    issues: Mapped[list["Ticket"]] = relationship(viewonly=True, order_by="Ticket.id")
     name: Mapped[str] = mapped_column(unique=True)
     industry: Mapped[str]
     contact: Mapped[str]

@@ -16,6 +16,7 @@ it("sends the in-memory session and exact reviewed version", async () => {
     expect.objectContaining({
       body: '{"version":3}',
       headers: {
+        "X-Workspace": "1",
         Authorization: "Bearer fixture",
         "Content-Type": "application/json",
       },

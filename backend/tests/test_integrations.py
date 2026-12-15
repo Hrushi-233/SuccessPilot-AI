@@ -33,7 +33,9 @@ def test_csv_transaction_and_validation(client, headers):
 def test_restricted_resend_mock(client, headers, monkeypatch):
     h = headers()
     client.post(
-        "/api/agent", headers=h, json={"question": "Draft outreach for Neelkamal Gridworks"}
+        "/api/agent",
+        headers=h,
+        json={"question": "Draft outreach for Neelkamal Gridworks"},
     )
     draft = client.get("/api/approvals", headers=h).json()[0]
     path = f"/api/approvals/{draft['id']}/"
@@ -124,3 +126,24 @@ def test_log_redaction():
 
     text = redact("token Bearer abcdef contact demo@example.invalid password=sensitive")
     assert "abcdef" not in text and "demo@" not in text and "sensitive" not in text
+
+
+def test_portfolio_batches_related_records(client):
+    from sqlalchemy import event
+    from backend.app.db import Session, engine
+    from backend.app.services import portfolio
+
+    statements = []
+
+    def track(conn, cursor, statement, parameters, context, executemany):
+        statements.append(statement)
+
+    with engine.connect() as connection, Session(bind=connection) as db:
+        event.listen(connection, "before_cursor_execute", track)
+        accounts = portfolio(db, synthetic=True)
+        assert len(accounts) == 24
+        assert len(statements) == 5
+        assert all(
+            len(c["usage"]) >= 6 and c["tickets"] and c["interactions"]
+            for c in accounts
+        )

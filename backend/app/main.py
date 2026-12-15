@@ -10,6 +10,8 @@ from typing import Literal
 from uuid import uuid4
 
 import bcrypt
+import jwt
+from datetime import timedelta
 from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response as HTTPResponse
@@ -18,10 +20,10 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 
 from . import actions, rag, services
-from .config import FREE_HOST
+from .config import FREE_HOST, now
 from .account_activity import router as activity_router
 from .monitoring import configure
-from .auth import authenticated, manager, session, token
+from .auth import authenticated, authenticated_user, manager, session, token, secret
 from .db import (
     Approval,
     Assessment,
@@ -109,18 +111,116 @@ def health():
     return {"status": "ok"}
 
 
+def browser_request(request):
+    # Custom header is excluded from CORS. Only same-origin clients may use cookies.
+    if (
+        request.headers.get("X-Workspace") != "1"
+        or request.headers.get("sec-fetch-site", "same-origin") != "same-origin"
+    ):
+        raise HTTPException(403, "Open SuccessPilot directly to continue")
+
+
+def signed_in(user, request, response):
+    value = token(user)
+    response.headers["Cache-Control"] = "no-store"
+    if "X-Workspace" in request.headers:
+        browser_request(request)
+        response.set_cookie(
+            "sp_session",
+            value,
+            max_age=1800,
+            path="/api/session",
+            httponly=True,
+            samesite="strict",
+            secure=request.url.hostname not in {"localhost", "127.0.0.1", "::1"},
+        )
+    return {"token": value, "name": user.name, "role": user.role}
+
+
+@app.post("/api/session")
+def restore(request: Request, response: HTTPResponse, db=Depends(session)):
+    browser_request(request)
+    value = request.cookies.get("sp_session", "")
+    user = authenticated_user(value, db)
+    response.headers["Cache-Control"] = "no-store"
+    return {"token": value, "name": user.name, "role": user.role}
+
+
 @app.post("/api/login")
-def login(data: Login, request: Request, db=Depends(session)):
+def login(data: Login, request: Request, response: HTTPResponse, db=Depends(session)):
     limit(("login", request.client.host if request.client else "local"), 15)
     user = db.scalar(select(User).where(User.name == data.name))
     raw = data.password.encode()
     if not user or len(raw) > 72 or not bcrypt.checkpw(raw, user.password.encode()):
         raise HTTPException(401, "Invalid account or password")
-    return {"token": token(user), "name": user.name, "role": user.role}
+    return signed_in(user, request, response)
+
+
+class Invitation(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+
+
+@app.post("/api/invites")
+def invite(
+    data: Invitation, response: HTTPResponse, user=Depends(manager), db=Depends(session)
+):
+    name = data.name.strip()
+    if not name:
+        raise ValueError("Enter an account name")
+    if db.scalar(select(User.id).where(User.name == name)):
+        raise HTTPException(409, "Account name already in use")
+    response.headers["Cache-Control"] = "no-store"
+    code = jwt.encode(
+        {
+            "aud": "viewer-invite",
+            "name": name,
+            "iss": str(user.id),
+            "exp": now() + timedelta(hours=24),
+        },
+        secret(),
+        algorithm="HS256",
+    )
+    return {"code": code}
+
+
+class Join(BaseModel):
+    code: str = Field(max_length=2048)
+    password: str = Field(max_length=72)
+
+
+@app.post("/api/join")
+def join(data: Join, request: Request, response: HTTPResponse, db=Depends(session)):
+    limit(("join", request.client.host if request.client else "local"), 15)
+    try:
+        claims = jwt.decode(
+            data.code.strip(),
+            secret(),
+            algorithms=["HS256"],
+            audience="viewer-invite",
+            options={"require": ["exp", "name", "iss"]},
+        )
+        issuer = db.get(User, int(claims["iss"]))
+        if not issuer or issuer.role != "manager":
+            raise jwt.InvalidTokenError()
+    except (jwt.InvalidTokenError, ValueError):
+        raise HTTPException(400, "Invalid or expired invitation")
+    raw = data.password.encode()
+    if not 12 <= len(raw) <= 72:
+        raise ValueError("Use a password of 12 to 72 UTF-8 bytes")
+    # The unique username constraint also prevents concurrent redemption.
+    user = User(
+        name=claims["name"],
+        role="viewer",
+        password=bcrypt.hashpw(raw, bcrypt.gensalt()).decode(),
+    )
+    db.add(user)
+    db.flush()
+    return signed_in(user, request, response)
 
 
 @app.post("/api/logout")
-def logout(user=Depends(authenticated), db=Depends(session)):
+def logout(response: HTTPResponse, user=Depends(authenticated), db=Depends(session)):
+    response.delete_cookie("sp_session", path="/api/session")
     db.execute(
         update(User)
         .where(User.id == user.id)

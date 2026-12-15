@@ -83,6 +83,7 @@ function Brand() {
   );
 }
 function Login({ done }: { done: () => void }) {
+  const [join, setJoin] = useState(false);
   const [err, setErr] = useState(""),
     [busy, setBusy] = useState(false);
   return (
@@ -115,7 +116,7 @@ function Login({ done }: { done: () => void }) {
             setErr("");
             const f = new FormData(e.currentTarget);
             try {
-              const r = await request("login", "POST", Object.fromEntries(f));
+              const r = await request(join ? "join" : "login", "POST", Object.fromEntries(f));
               auth(r.token);
               done();
             } catch (e) {
@@ -125,25 +126,30 @@ function Login({ done }: { done: () => void }) {
             }
           }}
         >
-          <small>SECURE SIGN IN</small>
-          <h1>Welcome back</h1>
-          <p>Sign in to your SuccessPilot workspace.</p>
-          <label>
+          <small>{join ? "VIEWER INVITATION" : "SECURE SIGN IN"}</small>
+          <h1>{join ? "Join workspace" : "Welcome back"}</h1>
+          <p>{join ? "Ask your manager for a code. Use the account name they assigned for future sign-ins." : "Sign in to your SuccessPilot workspace."}</p>
+          {join ? <label key="invite">Invitation code
+            <input required name="code" autoComplete="off" />
+          </label> : <label key="login">
             Account name
             <input required name="name" autoComplete="username" autoFocus />
-          </label>
-          <label>
-            Password
+          </label>}
+          <label key={String(join)}>
+            {join ? "New password (12–72 UTF-8 bytes)" : "Password"}
             <input
               required
               name="password"
               type="password"
-              autoComplete="current-password"
+              autoComplete={join ? "new-password" : "current-password"}
             />
           </label>
           <Button disabled={busy}>
-            {busy ? "Signing in…" : "Sign in"} <ChevronRight size={16} />
+            {busy ? "Please wait…" : join ? "Create viewer account" : "Sign in"} <ChevronRight size={16} />
           </Button>
+          <button type="button" disabled={busy} onClick={() => {setErr(""); setJoin(!join);}}>
+            {join ? "Back to sign in" : "New here? Join with an invitation"}
+          </button>
           {err && <p role="alert">{err}</p>}
         </form>
       </section>
@@ -203,8 +209,9 @@ function Workspace({ exit }: { exit: () => void }) {
             onClick={async () => {
               try {
                 await request("logout", "POST");
-              } finally {
                 exit();
+                } catch {
+                  window.alert("Could not sign out. Check your connection and retry.");
               }
             }}
           >
@@ -244,7 +251,7 @@ function Workspace({ exit }: { exit: () => void }) {
   );
 }
 function App() {
-  const [signed, setSigned] = useState(false);
+  const [signed, setSigned] = useState<boolean | null>(null);
   function exit() {
     auth("");
     cache.clear();
@@ -252,8 +259,13 @@ function App() {
   }
   useEffect(() => {
     window.addEventListener("signed-out", exit);
+    request("session", "POST").then((r) => {
+      auth(r.token);
+      setSigned(true);
+    }).catch(() => setSigned(false));
     return () => window.removeEventListener("signed-out", exit);
   }, []);
+  if (signed === null) return <main role="status">Checking session…</main>;
   return signed ? (
     <Workspace exit={exit} />
   ) : (
