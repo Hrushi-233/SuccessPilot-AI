@@ -364,6 +364,7 @@ function Evidence({ w }: { w: any }) {
   );
 }
 export function Copilot() {
+  const profile = useData("me");
   const [params] = useSearchParams(),
     [input, setInput] = useState(params.get("q") || ""),
     [mcp, setMcp] = useState(false),
@@ -434,14 +435,14 @@ export function Copilot() {
             />
           </label>
           <div className="toolbar">
-            <label className="check">
+            {!profile.data?.free_host && <label className="check">
               <input
                 type="checkbox"
                 checked={mcp}
                 onChange={(e) => setMcp(e.target.checked)}
               />{" "}
               Use local MCP tools
-            </label>
+            </label>}
             <Button disabled={busy}>
               <Send size={16} />
               {busy ? "Working…" : "Ask copilot"}
@@ -607,11 +608,11 @@ export function Knowledge() {
       <Title
         kicker="GROUNDING & RETRIEVAL"
         title="Knowledge Base"
-        description="Index playbooks and inspect the passages retrieved for a question."
+        description={me.data?.free_host ? "Search the five bundled playbooks by keyword." : "Index playbooks and inspect the passages retrieved for a question."}
       />
       {q.data ? (
         <Panel title="Document library">
-          <Badge value={q.data.indexed ? "Indexed" : "Index required"} />
+          <Badge value={me.data?.free_host ? "Keyword search" : q.data.indexed ? "Indexed" : "Index required"} />
           {q.data.documents.map((d: any) => (
             <div className="line" key={d.title}>
               <FileText size={17} />
@@ -619,7 +620,7 @@ export function Knowledge() {
               <em>{(d.size / 1024).toFixed(1)} KB</em>
             </div>
           ))}
-          {me.data?.role === "manager" && (
+          {!me.data?.free_host && me.data?.role === "manager" && (
             <div className="toolbar">
               <label>
                 Upload TXT or PDF
@@ -680,7 +681,7 @@ export function Knowledge() {
           <blockquote key={h.chunk}>
             <BookOpen size={16} /> {h.text}
             <cite>
-              {h.chunk} · {h.similarity}
+              {h.chunk} · {h.method === "keyword" ? h.matched_terms.join(", ") : h.similarity}
             </cite>
           </blockquote>
         ))}
@@ -712,7 +713,7 @@ export function EvaluationLab() {
         title="Evaluation Lab"
         description="Compare prompt versions on a fixed, isolated customer snapshot."
       />
-      {me.data?.role === "manager" && (
+      {!me.data?.free_host && me.data?.role === "manager" && (
         <Panel title="Run evaluation">
           <form
             className="toolbar"
@@ -753,7 +754,7 @@ export function EvaluationLab() {
       {!q.data ? (
         <State query={q} />
       ) : !q.data.length ? (
-        <p className="panel empty">Run the suite to see measured results.</p>
+        <p className="panel empty">{me.data?.free_host ? "Run the evaluation suite locally or in GitHub Actions. The free web instance has limited memory." : "Run the suite to see measured results."}</p>
       ) : (
         q.data.map((r: any) => (
           <Panel

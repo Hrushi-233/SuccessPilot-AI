@@ -31,3 +31,11 @@ Leave EMAIL_MODE=simulated for local demos. For an explicitly authorized real te
 
 Use TLS, restrict database and disk access, back up checkpoints and uploaded data, and protect interactive administration. Browser tokens expire after 30 minutes and stay in memory. Role and ownership checks operate server-side. Documents and customer content are untrusted evidence. Login and expensive requests have process-local limits. Use upstream request-body limits and a shared rate limiter before scaling. Uploaded documents are for trusted manager use. There is no malware scanner, cross-tenant isolation, SSO or independent security audit.
 See the [Render Blueprint specification](https://render.com/docs/blueprint-spec) for current plan identifiers and persistent disk settings.
+
+## Free hosted portfolio
+
+Use a dedicated empty Neon Free PostgreSQL project. Copy its direct connection string with TLS enabled. In Render choose New → Blueprint, select the main branch and set Blueprint Path to **render-free.yaml**. Confirm only one Free web service is listed and the estimated charge is zero. Supply DATABASE_URL and a unique FIRST_MANAGER_PASSWORD (12–72 UTF-8 bytes) as private environment values. FIRST_MANAGER_NAME defaults to rishi. Never commit those secrets.
+
+On initial startup the web container runs migrations, seeds an empty workspace, and provisions the first manager if there are no users. After a successful login remove FIRST_MANAGER_PASSWORD from the service environment. Restart and verify that your account and drafts persist. Use a fresh database for this hosted workspace. Local edits stay on your laptop.
+
+This opt-in build uses keyword search over the five shipped playbooks. Uploads, reindexing, MCP subprocesses and evaluation execution require the full installation. The full local and CI suites use the semantic retrieval stack. Mock inference and simulated email are the hosted defaults. Check actual memory use and startup time on Render before sharing.

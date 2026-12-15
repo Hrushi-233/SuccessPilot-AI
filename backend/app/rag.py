@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from uuid import uuid4
 from pypdf import PdfReader
-from .config import DATA, ROOT
+from .config import DATA, ROOT, FREE_HOST
 
 UPLOADS = DATA / "documents"
 INDEX = DATA / "index"
@@ -119,6 +119,34 @@ def build(force=False):
 
 
 def search(query):
+    if FREE_HOST:
+        terms = set(re.findall(r"[a-z]{4,}", query.lower())) - {
+            "find",
+            "show",
+            "playbook",
+            "policy",
+            "what",
+            "with",
+            "should",
+            "from",
+            "about",
+            "customer",
+        }
+        matches = []
+        for path in sorted((ROOT / "data" / "playbooks").glob("*.txt")):
+            passage = content(path)
+            overlap = terms.intersection(re.findall(r"[a-z]+", passage.lower()))
+            if overlap:
+                matches.append(
+                    dict(
+                        title=path.stem,
+                        chunk=path.stem + "#1",
+                        text=passage,
+                        matched_terms=sorted(overlap),
+                        method="keyword",
+                    )
+                )
+        return sorted(matches, key=lambda hit: -len(hit["matched_terms"]))[:3]
     import faiss
 
     with LOCK:

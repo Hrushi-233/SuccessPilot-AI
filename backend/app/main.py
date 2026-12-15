@@ -10,7 +10,6 @@ from typing import Literal
 from uuid import uuid4
 
 import bcrypt
-import pandas as pd
 from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response as HTTPResponse
@@ -19,6 +18,7 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 
 from . import actions, rag, services
+from .config import FREE_HOST
 from .account_activity import router as activity_router
 from .monitoring import configure
 from .auth import authenticated, manager, session, token
@@ -140,7 +140,8 @@ def me(user=Depends(authenticated)):
         if os.getenv("AI_MODE") == "live"
         else "Deterministic mock",
         email_mode=os.getenv("EMAIL_MODE", "simulated"),
-        mcp="Local stdio · synthetic accounts",
+        free_host=FREE_HOST,
+        mcp="Available locally" if FREE_HOST else "Local stdio · synthetic accounts",
     )
 
 
@@ -186,6 +187,8 @@ def import_csv(file: UploadFile = File(), user=Depends(manager), db=Depends(sess
     if len(raw) > 1_000_000 or not (file.filename or "").lower().endswith(".csv"):
         raise ValueError("Choose a CSV file under 1 MB")
     try:
+        import pandas as pd
+
         frame = pd.read_csv(io.BytesIO(raw), keep_default_na=False)
         if len(frame) > 500:
             raise ValueError()
@@ -292,6 +295,8 @@ def wf_view(db, wf):
 
 @app.post("/api/agent")
 def ask(data: Ask, user=Depends(authenticated), db=Depends(session)):
+    if FREE_HOST and data.mcp:
+        raise HTTPException(403, "MCP subprocesses require the full installation")
     limit(("agent", user.id), 12)
     thread = uuid4().hex
     mode = os.getenv("AI_MODE", "mock")
@@ -451,11 +456,15 @@ def documents(user=Depends(authenticated)):
 
 @app.post("/api/kb/upload", status_code=201)
 def upload(file: UploadFile = File(), user=Depends(manager)):
+    if FREE_HOST:
+        raise HTTPException(403, "This operation requires the full installation")
     return {"filename": rag.upload(file.filename, file.file.read(2_000_001))}
 
 
 @app.post("/api/kb/index")
 def index(user=Depends(manager)):
+    if FREE_HOST:
+        raise HTTPException(403, "This operation requires the full installation")
     limit(("index", user.id), 3)
     return rag.build(force=True)
 
@@ -499,6 +508,8 @@ def evaluate(
     user=Depends(manager),
     db=Depends(session),
 ):
+    if FREE_HOST:
+        raise HTTPException(403, "This operation requires the full installation")
     from evaluations.runner import run_isolated
 
     limit(("evaluation", user.id), 3, 3600)
